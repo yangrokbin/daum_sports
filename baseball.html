@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>야구순위</title>
+<style>
+/*td:nth-child(1){                   
+    padding-left:100px;
+
+}
+td:nth-child(2){
+    padding-right: 700px;
+}
+th:nth-child(1){
+    padding-left:100px;
+
+}
+th:nth-child(2){
+    padding-right: 700px;
+}
+.date{
+    margin-left: 820px;
+    font-size:14px;
+    color:grey
+}
+.title{
+    margin-left: 100px;
+    font-size: 20px;
+    font-weight: bold;
+}
+h1{
+    font-size:40px;
+    font-weight:bold;
+    text-align: center;
+}
+table{
+    margin:50px auto;
+}
+.header{
+    width:800px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+}*/
+.container{
+    width:800px;
+    margin:0 auto;
+}
+.header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    
+}
+.title{
+    font-size:20px;
+    font-weight:bold;
+}
+.date{
+    font-size:14px;
+    color:gray;
+}
+h1{
+    text-align:center;
+    font-size:40px;
+}
+table{
+    width:100%;
+    margin-top:20px;
+}
+td,th{
+    padding:8px 10px;
+    text-align:center;
+}
+
+</style>
+<script>
+    const jsonUrl =
+    "https://prof-jwchi.github.io/kopo-front2026/Json/baseball.json";
+
+    let request = new XMLHttpRequest();
+    request.open("GET", jsonUrl);
+    request.responseType = "json";
+    request.send();
+
+    request.addEventListener("load", function () {
+    const tbody = document.getElementById("team");
+    let data = request.response.list;
+
+    for (let i = 0; i < data.length; i++) {
+        let rank = data[i].rank.rank;
+        let teamName = data[i].name;
+        let game = data[i].rank.game;
+        let win = data[i].rank.win;
+        let draw = data[i].rank.draw;
+        let loss = data[i].rank.loss;
+        let winRate = data[i].rank.wpct;
+        let gameGap = data[i].rank.gb;
+        let streak = data[i].rank.streak;
+
+        const tr = document.createElement("tr");
+
+        tr.innerHTML = `
+    <td>${rank}</td>
+    <td>${teamName}</td>
+    <td>${game}</td>
+    <td>${win}</td>
+    <td>${draw}</td>
+    <td>${loss}</td>
+    <td>${winRate}</td>
+    <td>${gameGap}</td>
+    <td>${streak}</td>
+`;
+
+        tbody.appendChild(tr);
+    }
+    });
+</script>
+</head>
+<body>
+<h1>2025</h1>
+<div class="container">
+    <div class="header">
+        <span class="title">종합순위</span>
+        <span class="date">※ 2026년 3월 16일 기준</span>
+    </div>
+    <table>
+    <thead>
+        <tr>
+        <th>순위</th>
+        <th>팀</th>
+        <th>경기</th>
+        <th>승</th>
+        <th>무</th>
+        <th>패</th>
+        <th>승률</th>
+        <th>게임차</th>
+        <th>연속</th>
+        </tr>
+    </thead>
+    <tbody id="team"></tbody>
+    </table>
+</div>
+</body>
+</html>
